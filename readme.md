@@ -53,5 +53,3 @@ Started a watch in siyuan-note/siyuan.
 Created an issue comment in kivikakk/comrak.
 Opened an issue in kivikakk/comrak.
 ```
-
-https://roadmap.sh/projects/github-user-activity
