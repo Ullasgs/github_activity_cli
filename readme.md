@@ -15,7 +15,7 @@ pip install requirements.txt
 ## Usage
 
 >Run main.py  
->Enter github-activity usernamein the terminal
+>Enter github-activity username in the terminal
 
 Sample output:
 ```bash
