@@ -18,7 +18,8 @@ response = requests.get(f"https://api.github.com/users/{username}/events")
 print(response.status_code)
 data = response.json()
 
-#write to file
+#store results (only latest)
 with open(f"data/{username}.json", "w") as file:
     json.dump(data, file, indent=4)
-
+    
+#print output
