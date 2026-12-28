@@ -1,9 +1,5 @@
 certifi==2026.11.20
 charset-normalizer==3.5.3
 idna==3.22
-
-pyjsparser==2.7.1
 requests==2.34.2
-six==1.17.0
-tzlocal==5.4.5
 urllib3==2.8.1
