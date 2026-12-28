@@ -1,0 +1,155 @@
+[
+    {
+        "id": "21647883723",
+        "type": "WatchEvent",
+        "actor": {
+            "id": 118278305,
+            "login": "Ullasgs",
+            "display_login": "Ullasgs",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Ullasgs",
+            "avatar_url": "https://avatars.githubusercontent.com/u/118278305?"
+        },
+        "repo": {
+            "id": 1216632594,
+            "name": "builder-group/abstand",
+            "url": "https://api.github.com/repos/builder-group/abstand"
+        },
+        "payload": {
+            "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-29T15:28:33Z",
+        "org": {
+            "id": 159557408,
+            "login": "builder-group",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/builder-group",
+            "avatar_url": "https://avatars.githubusercontent.com/u/159557408?"
+        }
+    },
+    {
+        "id": "21637916487",
+        "type": "IssuesEvent",
+        "actor": {
+            "id": 118278305,
+            "login": "Ullasgs",
+            "display_login": "Ullasgs",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Ullasgs",
+            "avatar_url": "https://avatars.githubusercontent.com/u/118278305?"
+        },
+        "repo": {
+            "id": 1216632594,
+            "name": "builder-group/abstand",
+            "url": "https://api.github.com/repos/builder-group/abstand"
+        },
+        "payload": {
+            "action": "opened",
+            "issue": {
+                "url": "https://api.github.com/repos/builder-group/abstand/issues/50",
+                "repository_url": "https://api.github.com/repos/builder-group/abstand",
+                "labels_url": "https://api.github.com/repos/builder-group/abstand/issues/50/labels{/name}",
+                "comments_url": "https://api.github.com/repos/builder-group/abstand/issues/50/comments",
+                "events_url": "https://api.github.com/repos/builder-group/abstand/issues/50/events",
+                "html_url": "https://github.com/builder-group/abstand/issues/50",
+                "id": 6678514954,
+                "node_id": "I_kwDOSIRXEs8AAAABjhINCg",
+                "number": 50,
+                "title": "Can't add finder in the allowlist",
+                "user": {
+                    "login": "Ullasgs",
+                    "id": 118278305,
+                    "node_id": "U_kgDOBwzIoQ",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/118278305?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/Ullasgs",
+                    "html_url": "https://github.com/Ullasgs",
+                    "followers_url": "https://api.github.com/users/Ullasgs/followers",
+                    "following_url": "https://api.github.com/users/Ullasgs/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/Ullasgs/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/Ullasgs/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/Ullasgs/subscriptions",
+                    "organizations_url": "https://api.github.com/users/Ullasgs/orgs",
+                    "repos_url": "https://api.github.com/users/Ullasgs/repos",
+                    "events_url": "https://api.github.com/users/Ullasgs/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/Ullasgs/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "labels": [
+                    {
+                        "id": 10747525762,
+                        "node_id": "LA_kwDOSIRXEs8AAAACgJo6gg",
+                        "url": "https://api.github.com/repos/builder-group/abstand/labels/enhancement",
+                        "name": "enhancement",
+                        "color": "a2eeef",
+                        "default": true,
+                        "description": "New feature or request",
+                        "archived_at": null,
+                        "archived_by": null
+                    }
+                ],
+                "state": "closed",
+                "locked": false,
+                "assignees": [],
+                "milestone": null,
+                "comments": 1,
+                "created_at": "2026-11-29T12:08:16Z",
+                "updated_at": "2026-12-03T16:08:02Z",
+                "closed_at": "2026-11-29T13:35:03Z",
+                "assignee": null,
+                "issue_field_values": [],
+                "type": {
+                    "id": 14373171,
+                    "node_id": "IT_kwDOCYKnIM4A21Ez",
+                    "name": "Feature",
+                    "description": "A request, idea, or new functionality",
+                    "color": "blue",
+                    "created_at": "2024-02-09T15:08:15Z",
+                    "updated_at": "2024-10-08T18:13:56Z",
+                    "is_enabled": true
+                },
+                "active_lock_reason": null,
+                "sub_issues_summary": {
+                    "total": 0,
+                    "completed": 0,
+                    "percent_completed": 0
+                },
+                "issue_dependencies_summary": {
+                    "blocked_by": 0,
+                    "total_blocked_by": 0,
+                    "blocking": 0,
+                    "total_blocking": 0
+                },
+                "body": "Accessing files to code with during a session isn't possible because of this please fix this",
+                "reactions": {
+                    "url": "https://api.github.com/repos/builder-group/abstand/issues/50/reactions",
+                    "total_count": 0,
+                    "+1": 0,
+                    "-1": 0,
+                    "laugh": 0,
+                    "hooray": 0,
+                    "confused": 0,
+                    "heart": 0,
+                    "rocket": 0,
+                    "eyes": 0
+                },
+                "timeline_url": "https://api.github.com/repos/builder-group/abstand/issues/50/timeline",
+                "performed_via_github_app": null,
+                "state_reason": "completed",
+                "pinned_comment": null
+            }
+        },
+        "public": true,
+        "created_at": "2026-11-29T12:08:17Z",
+        "org": {
+            "id": 159557408,
+            "login": "builder-group",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/builder-group",
+            "avatar_url": "https://avatars.githubusercontent.com/u/159557408?"
+        }
+    }
+]

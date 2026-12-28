@@ -1,7 +1,10 @@
-import sys
+import requests
+import json
 
 username = ""
 inp = []
+
+#Take username and send request to url
 
 while True:
     inp = input().split()
@@ -10,7 +13,12 @@ while True:
         continue
     else :
         break
+username = inp[1]
+response = requests.get(f"https://api.github.com/users/{username}/events")
+print(response.status_code)
+data = response.json()
 
-for i in inp:
-    print(i)
-    
+#write to file
+with open(f"data/{username}.json", "w") as file:
+    json.dump(data, file, indent=4)
+
