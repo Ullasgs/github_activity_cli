@@ -1,0 +1,1853 @@
+[
+    {
+        "id": "25198183920",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6534112700,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXalvA",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Clean, minimal fix in `pkg/ui/web/js/render.js` (+32/-6 prod net +26, +46/-0 test in `window_render_test.js`; 0 `.blood`, 0 `site/`, 0 `pub` API changes) at 0dc47699. Copying the sibling stop's unpremultiplied straight-sRGB onto a transparent 2-stop `QUAD_GRADIENT` stop (zero, negative, `NaN`, and infinite alpha) avoids fading through black in Canvas 2D while leaving all-transparent gradients as `transparent` and keeping `decodePremulColor` unchanged for solid fills, borders, and strokes. Putting this in `render.js` rather than `premul()` is the right boundary since the GPU shaders interpolate premultiplied linear `f16x4` stops directly and expect `(0, 0, 0, 0)` at zero alpha.\n\nCI passed all 9 active checks (16 skipped), including `ui-preview` (`window_render_test: ok` under Bun), `apps-check`, Linux `clean-room`, Windows MSVC `clean-room`, and `ci-merge-gate`. Note that `window_render_test.js` runs against a mock 2D context with no live browser Canvas 2D rasterization in CI, and `seed-load-check` was skipped by scope (no `.blood` files touched).\n\nOptional non-blocking follow-ups: tiny positive binary16 alphas (for example `<= 0.0005`, matching the GPU shader discard guard) can still underflow premultiplied RGB while keeping `rawA > 0` (could be gated inside `decodeGradientStops` only, preserving `decodePremulColor` for `clearShadow`), and two visible stops with differing RGB and unequal non-zero alpha remain subject to Canvas 2D's non-premultiplied sRGB interpolation.\n",
+                "commit_id": "0dc4769999e9754f499559439103e39073b1647c",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10810#pullrequestreview-6534112700",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10810",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10810#pullrequestreview-6534112700"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10810"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:38:36Z",
+                "updated_at": "2026-12-28T17:38:36Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10810",
+                "id": 6102611131,
+                "number": 10810,
+                "head": {
+                    "ref": "fix/ui-web-gradient-transparent-10619",
+                    "sha": "0dc4769999e9754f499559439103e39073b1647c",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "7b3ef6b734fcbc10fd3ea15b700b2536e5fa2ca5",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:38:37Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25198180143",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6534112185,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXajuQ",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Clean, accurate docs/guide, package-catalog, and diagnostic update (+9/-4 prod, +8/-0 test, +15/-15 docs) at 277a6791 with zero `pub` API changes, zero `site/` edits, zero drift against `dev` on all 11 touched files, and zero new or edited asserting `priv fn`s. The `CaptureKind.ParallelUnshareable` wording matches `service_is_shareable` (`shareable service` and `shareable extern service`), the host `llvm-profdata` / `xcrun llvm-profdata` / `BLOOD_LLVM_BIN` notes match the compiler's toolchain lookup, and the `tls`, `tls.io`, and `http.tls` unaudited notes stay synced across `pkg/README.md`, `skills/blood/references/packages.md`, and `compiler/drive/packages/catalog_data.blood`.\n\nNote on guide byte budgets: `tools/docs-budget.tsv` is untouched (`docs/compiler-workflow.md` 7,497/7,500 B, `pkg/README.md` 6,672/7,500 B, `skills/blood/references/packages.md` 11,384/12,000 B), while `docs/guide/topics.tsv` raises four card caps by +250 B total in minimal 50 B steps (78,450 -> 78,700 B; expanded total 78,292/80,000 B): `packages` 15,100 -> 15,150, `concurrency` 4,600 -> 4,650, `perf` 5,500 -> 5,600, and `ffi` 7,100 -> 7,150.\n\nCI passed all 16 active checks (11 skipped), including `stage1-build` (pinned `v0.0.25` seed), `k2-stage2` (Linux and macOS arm64), `ratchet-diff (lint)` (0 -> 0, 0 added, on `v0.0.25`), `ratchet-diff (std-silent-clone)` (0 -> 0), `check` (`kaizen --strict`, 93/93), `skill-drift` (21/21), `apps-check` (18/18 incl. `gen-packages` check), `compiler-tests` (1,489 focused, 1 wiring, 295 PR-touched incl. `search_tests.blood` and `diag_hint_tests.blood`), Windows MSVC, and `ci-merge-gate`. Note that `seed-load-check` was skipped by scope (syntax matches `v0.0.25`), and `render_tests.blood` / `cap_sandbox_tests.blood` were not listed in the PR-touched run (their `ParallelUnshareable` assertions were checked statically and still hold).\n\nOptional non-blocking follow-ups: consider an unaudited-shim note in `pkg/tls/openssl/README.md` and whether `blood pkg search` should surface a generated unaudited marker for the crypto packages (also note `blood pkg search production` will now match the three TLS rows at summary rank 4).\n",
+                "commit_id": "277a67919b22c946d52cc5a01e9a04e626cc77c3",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10809#pullrequestreview-6534112185",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10809",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10809#pullrequestreview-6534112185"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10809"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:38:33Z",
+                "updated_at": "2026-12-28T17:38:33Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10809",
+                "id": 6102568723,
+                "number": 10809,
+                "head": {
+                    "ref": "docs/tls-catalog-pgo-and-shareable-extern-8897",
+                    "sha": "277a67919b22c946d52cc5a01e9a04e626cc77c3",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "7b3ef6b734fcbc10fd3ea15b700b2536e5fa2ca5",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:38:35Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31596038015",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "repository_id": 1493371032,
+            "push_id": 56928025675,
+            "ref": "refs/heads/feat/rewrite-bytes-to-vec",
+            "head": "c70adf16035562e9188ae36d9306ab52ad6a6488",
+            "before": "a0a5f8bdad7500544be97482aa40eb7783d1b4f4"
+        },
+        "public": true,
+        "created_at": "2026-12-27T09:32:27Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31596009678",
+        "type": "DeleteEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "ref": "fix/issue-8322-arrow-masked-child-nulls",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/fix/issue-8322-arrow-masked-child-nulls",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-27T05:57:48Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595964403",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1511861985,
+            "name": "anomalyco/bloodshot",
+            "url": "https://api.github.com/repos/anomalyco/bloodshot"
+        },
+        "payload": {
+            "repository_id": 1511861985,
+            "push_id": 56904306047,
+            "ref": "refs/heads/dev",
+            "head": "2966703807db985ac88914969627e1c8006a36b0",
+            "before": "9dd23b0ecc8740966205a1ca0fe2eee2c8b7fcf3"
+        },
+        "public": true,
+        "created_at": "2026-12-27T05:57:18Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595879007",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "repository_id": 1493371032,
+            "push_id": 56997290572,
+            "ref": "refs/heads/refactor/bdev-drop-dead-changelog",
+            "head": "7fe2b776905ad262211676e981c890969fdc477a",
+            "before": "9fb31075ca5c1f1d473e6fe671e6bef7064a4213"
+        },
+        "public": true,
+        "created_at": "2026-12-27T18:38:16Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595874779",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "repository_id": 1493371032,
+            "push_id": 56997285293,
+            "ref": "refs/heads/ci-deploy-site-release",
+            "head": "86102d86cd92ae353bd84a96d04cd9fca184fbdd",
+            "before": "3e236f3f5c70255ba48b949fafca5c3274fc2343"
+        },
+        "public": true,
+        "created_at": "2026-12-27T18:38:14Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595864998",
+        "type": "CreateEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "ref": "docs/ui-batch-7",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/docs/ui-batch-7",
+            "master_branch": "dev",
+            "description": "A stupidly fast language for building anything.",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-27T21:43:41Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595791900",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "repository_id": 1493371032,
+            "push_id": 56904144345,
+            "ref": "refs/heads/fix/bdev-diag-escape-and-bounded-read",
+            "head": "809c3873b159c4d1a3a8f2c8a7c044d0e9d6702e",
+            "before": "6549aa06154b2597cedd6b764385abfedaf06e94"
+        },
+        "public": true,
+        "created_at": "2026-12-27T05:55:43Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197530241",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6534042015,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXWRnw",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Both prior findings are resolved in `b701f6af` (delta `a6a7a641..b701f6af`: +4/-4 prod, +26/-6 test; cumulative +160/-8 prod, +183/-1 test; 0 `pub` API changes, 0 new or edited asserting `priv fn`s). Moving `foreign_rel_prefix` out of `foreign_name` into the `::` branch of `foreign_syntax_tokens` (`compiler/syntax/parse_foreign.blood:551-552`) keeps `self::x`, `super::x`, and `crate::x` hints intact while leaving dotted `self.*`/`super.*`/`crate.*` names without the Rust module-prefix hint and preserving `near_bound` suggestions (such as `std.text.trim` for `self.trim`). Guarding both angle-depth updates in `fs_balanced_end` (`parse_foreign.blood:594-595`) with `group == 0 &&` stops shifts and comparisons inside `(...)` or `[...]` from truncating or inflating outer turbofish hints without affecting `(...)` scanning, with regression tests covering all four forms.\n\nCI passed all 13 active checks (5 skipped), including `stage1-build` (pinned `v0.0.25` seed), `ratchet-diff (lint)` (0 -> 0, 0 added, on `v0.0.25` with `--include-advice`), `compiler-tests` (1,489 core, 1 service-wiring, 24 PR-selected including 8/8 in `parse_foreign_tests.blood`), and `ci-merge-gate`. Note that `seed-load-check` was skipped by scope (syntax checked against `v0.0.25`), and `compiler/syntax/foreign_tests.blood` and `compiler/resolve/names_tests.blood` were not selected by PR CI (checked statically with no conflicting assertions; author also reported 75/75 locally including both suites plus 17/17 scrub).\n\nOptional non-blocking follow-up: `parse_foreign_tests.blood:173` asserts `\"full namespace path\"`, which matches both `foreign_rel_prefix` branches; `\"write the full namespace path\"` would pin the bare `super::super` branch.\n",
+                "commit_id": "b701f6af3a30d569562cbb84a42eca3e916622a0",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10770#pullrequestreview-6534042015",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10770",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10770#pullrequestreview-6534042015"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10770"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:32:42Z",
+                "updated_at": "2026-12-28T17:32:42Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10770",
+                "id": 6101326541,
+                "number": 10770,
+                "head": {
+                    "ref": "fix/syntax-foreign-hints-9443",
+                    "sha": "b701f6af3a30d569562cbb84a42eca3e916622a0",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "45e3ef80b4d8e082e819e4ff818c0b6b2e73afa9",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:43Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197525802",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6534041496,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXWPmA",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Clean, minimal fix in `std/sys` (+24/-13 prod net +11, +85/-1 test) at 8ba95da9 with zero `pub` API changes (`api-diff`: 0 removed, 0 changed, 0 added), zero `from {}`, zero `std.bytes.Bytes`, and zero new or edited asserting `priv fn`s. Routing `SystemStdio.eprintln` through `write_stdio_no_sigpipe` drops broken-pipe writes under `SIG_DFL` (Windows and WebAssembly stay on `write_stdio`), and moving the Darwin `F_SETNOSIGPIPE` refcount slots onto the dedicated 8-aligned leaf lock `SIG_TBL_STDIO_NOSIGPIPE_LOCK` (offset 3736..3744, `SIG_TBL_BYTES` 3744, `SIG_TBL_WORDS` 468, zeroed by both `sig_table_get` and `win_sig_table_alloc`, released via `defer` before `write_stdio`) prevents self-deadlocking while `WatchedSpawn.hold` holds `SIG_TBL_LOCK`.\n\nLinux differential testing (418k runs writing stderr to files, slow/closed pipes, full disks, and dead terminals across default, ignored, blocked, and pending `SIGPIPE`) survived every run with identical output and preserved signal state (about +190 ns/line to `/dev/null` and +85 ns/line to a pipe; the prior build died on closed pipes).\n\nCI passed all 15 active checks (12 skipped), including `compiler-tests` (665 passed, 6 skipped, 14/14 scrub), `ratchet-diff (lint)` (7 -> 7, 0 added, on `v0.0.25`), `ratchet-diff (std-silent-clone)` (0 -> 0), `apps-check`, `k2-stage2` (Linux and macOS arm64), Windows MSVC, and `ci-merge-gate`. Note two CI coverage gaps: `seed-load-check` was skipped by scope (pinned `v0.0.25` built Stage 1 from full `std/` on Linux, macOS arm64, and Windows), and PR CI does not execute `std/sys_host_tests.blood` on macOS (Linux skipped the `@target(os: \"macos\")` `WatchedSpawn.hold` test); macOS coverage relies on the PR's reported macOS arm64 run (105/105 passed after `SIGALRM` prior to the lock split, plus 42/42 with `BLOOD_RT_SCRUB=1 BLOOD_NO_VERDICT_CACHE=1`).\n\nOptional non-blocking follow-up: document `SystemStdio`'s `SIGPIPE` suppression and the existing macOS `2>&1` shared open-file-description caveat on `Stdio.eprintln` (`std/sys/host.blood:183`).\n",
+                "commit_id": "8ba95da9e6d972d825ba36693621e55e78a414a5",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10803#pullrequestreview-6534041496",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10803",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10803#pullrequestreview-6534041496"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10803"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:32:39Z",
+                "updated_at": "2026-12-28T17:32:39Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10803",
+                "id": 6102356684,
+                "number": 10803,
+                "head": {
+                    "ref": "fix/std-eprintln-sigpipe-9105",
+                    "sha": "8ba95da9e6d972d825ba36693621e55e78a414a5",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "0b6e712e0973ee79a6021fbd2d93557c3ae37dff",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:41Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197485934",
+        "type": "PullRequestEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "action": "merged",
+            "number": 10814,
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10814",
+                "id": 6102727649,
+                "number": 10814,
+                "head": {
+                    "ref": "fix/own-folded-read-prefix",
+                    "sha": "03ed5b992da7715aed68b00efd22e5933d7c952d",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "f9b822dbaa2f9a72a1aa7ec87b6bee53fc57ff3a",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            }
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:13Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197478051",
+        "type": "IssuesEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "action": "closed",
+            "issue": {
+                "url": "https://api.github.com/repos/anomalyco/blood/issues/9594",
+                "repository_url": "https://api.github.com/repos/anomalyco/blood",
+                "labels_url": "https://api.github.com/repos/anomalyco/blood/issues/9594/labels{/name}",
+                "comments_url": "https://api.github.com/repos/anomalyco/blood/issues/9594/comments",
+                "events_url": "https://api.github.com/repos/anomalyco/blood/issues/9594/events",
+                "html_url": "https://github.com/anomalyco/blood/issues/9594",
+                "id": 7318385940,
+                "node_id": "I_kwDOWQMImM8AAAABtDW1FA",
+                "number": 9594,
+                "title": "[compiler] `namespace app {`, `namespace my-app` and `namespace app/util` say only \"namespace terminator\", and a bare `namespace` or `namespace app.` takes the next line's `pub` as part of the name",
+                "user": {
+                    "login": "BenjaSchindler",
+                    "id": 90808052,
+                    "node_id": "MDQ6VXNlcjkwODA4MDUy",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/90808052?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/BenjaSchindler",
+                    "html_url": "https://github.com/BenjaSchindler",
+                    "followers_url": "https://api.github.com/users/BenjaSchindler/followers",
+                    "following_url": "https://api.github.com/users/BenjaSchindler/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/BenjaSchindler/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/BenjaSchindler/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/BenjaSchindler/subscriptions",
+                    "organizations_url": "https://api.github.com/users/BenjaSchindler/orgs",
+                    "repos_url": "https://api.github.com/users/BenjaSchindler/repos",
+                    "events_url": "https://api.github.com/users/BenjaSchindler/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/BenjaSchindler/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "labels": [
+                    {
+                        "id": 13442044085,
+                        "node_id": "LA_kwDOWQMImM8AAAADITVQtQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/bug",
+                        "name": "bug",
+                        "color": "d73a4a",
+                        "default": true,
+                        "description": "Something isn't working",
+                        "archived_at": null,
+                        "archived_by": null
+                    },
+                    {
+                        "id": 13588484553,
+                        "node_id": "LA_kwDOWQMImM8AAAADKe_RyQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/area/compiler",
+                        "name": "area/compiler",
+                        "color": "1d76db",
+                        "default": false,
+                        "description": "Compiler, checker, LLVM/native codegen, lint",
+                        "archived_at": null,
+                        "archived_by": null
+                    }
+                ],
+                "state": "closed",
+                "locked": false,
+                "assignees": [],
+                "milestone": null,
+                "comments": 0,
+                "created_at": "2026-12-27T22:20:11Z",
+                "updated_at": "2026-12-28T17:32:14Z",
+                "closed_at": "2026-12-28T17:32:14Z",
+                "assignee": null,
+                "issue_field_values": [],
+                "type": null,
+                "active_lock_reason": null,
+                "sub_issues_summary": {
+                    "total": 0,
+                    "completed": 0,
+                    "percent_completed": 0
+                },
+                "issue_dependencies_summary": {
+                    "blocked_by": 0,
+                    "total_blocked_by": 0,
+                    "blocking": 0,
+                    "total_blocking": 0
+                },
+                "body": "> [!NOTE]\n> \ud83e\udd16 Written and checked by an AI agent, Claude Code (claude-opus-5-5).\n\n**Version:** `blood 0.0.25 (store vintage #e480e909)`. **Platform:** Linux x86_64. Everything below is `blood check`.\n\n**Problem**\n\nThe namespace header is the first line of every file, and other languages spell it differently: C# and C++ use a block (`namespace App { ... }`), package folders are often named with `-` (`my-app`), and Go/TS paths use `/`. For all of these Blood prints only `syntax_error: namespace terminator`, a parser term that says neither what is wrong nor what to write. It comes from `parse_namespace_line` in `compiler/syntax/parse.blood`.\n\nThe C# block form is also a 2-step chain: the message does not say what to remove, and deleting the `{` then gives \"unmatched closing delimiter `}`\" at the last line.\n\nWhen the name is missing or ends in a dot, the parser reads on to the next non-empty line: the `pub` of `pub fn main()` becomes part of the namespace name, and the error points at `fn` on line 3.\n\n**Reproduction**\n\n`package.blood`\n```blood\nPackage { name: \"app\", entry: \"app.main\" }\n```\n\n`main.blood` (line 1 is varied, see the table)\n```blood\nnamespace app {\n\npub fn main() -> u64 {\n    1\n}\n\n}\n```\n\nFor the other rows `main.blood` is:\n```blood\nnamespace my-app\n\npub fn main() -> u64 {\n    1\n}\n```\n\n**Messages** (`blood check`)\n\n| line 1 | message |\n|---|---|\n| `namespace app {` (with the closing `}` on the last line) | `syntax_error: namespace terminator` at main.blood:1:15 |\n| same file with the `{` removed | `` unclosed_delimiter: unmatched closing delimiter `}` (no matching opener) `` at main.blood:7:1 |\n| `namespace my-app` | `syntax_error: namespace terminator` at main.blood:1:13 |\n| `namespace app/util` | `syntax_error: namespace terminator` at main.blood:1:14 |\n| `namespace app.` | `syntax_error: namespace terminator` at main.blood:3:5 (the `fn` of `pub fn main`) |\n| `namespace` (no name) | `syntax_error: namespace terminator` at main.blood:3:5 (the `fn` of `pub fn main`) |\n| `namespace app::util` | `` a path uses dots: `app.util` `` at main.blood:1:14 (good) |\n| `namespace \"app\"` | `expected an unescaped identifier (1 to 128 bytes)` at main.blood:1:11 |\n| `namespace app`, `namespace app;`, `namespace App.Util` | `ok: check` |\n\nNote: `blood new my-app` writes `name: \"my_app\"` and `namespace my_app`, so the tool already knows the `-` to `_` mapping.\n\n**Expected**\n\nMessages that say what to write, for example:\n- `namespace app {`: \"a namespace has no braces: write `namespace app` on its own line; it runs to the next `namespace` or the end of the file\" (the wording of `docs/guide/language.md`).\n- `namespace my-app`: \"a namespace name uses `_`, not `-`: `namespace my_app`\".\n- `namespace app/util`: \"a namespace path uses dots: `namespace app.util`\".\n- `namespace` / `namespace app.`: an error on line 1 (\"expected a namespace name\"), without reading the next line.\n\n**Working fix:** `namespace app` (or `namespace app.util`, `namespace my_app`) on line 1 with no braces. Passes `blood check`.\n",
+                "reactions": {
+                    "url": "https://api.github.com/repos/anomalyco/blood/issues/9594/reactions",
+                    "total_count": 0,
+                    "+1": 0,
+                    "-1": 0,
+                    "laugh": 0,
+                    "hooray": 0,
+                    "confused": 0,
+                    "heart": 0,
+                    "rocket": 0,
+                    "eyes": 0
+                },
+                "timeline_url": "https://api.github.com/repos/anomalyco/blood/issues/9594/timeline",
+                "performed_via_github_app": null,
+                "state_reason": "completed",
+                "pinned_comment": null
+            }
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:19Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197474604",
+        "type": "IssuesEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "action": "closed",
+            "issue": {
+                "url": "https://api.github.com/repos/anomalyco/blood/issues/9556",
+                "repository_url": "https://api.github.com/repos/anomalyco/blood",
+                "labels_url": "https://api.github.com/repos/anomalyco/blood/issues/9556/labels{/name}",
+                "comments_url": "https://api.github.com/repos/anomalyco/blood/issues/9556/comments",
+                "events_url": "https://api.github.com/repos/anomalyco/blood/issues/9556/events",
+                "html_url": "https://github.com/anomalyco/blood/issues/9556",
+                "id": 7318087944,
+                "node_id": "I_kwDOWQMImM8AAAABtDEpCA",
+                "number": 9556,
+                "title": "[compiler] `x @ 1..=9`, `.Some(n @ 1..=9)`, `.Some(_) as v` and C# `when` guards get bare parse errors, which also hide the existing range-pattern hint",
+                "user": {
+                    "login": "BenjaSchindler",
+                    "id": 90808052,
+                    "node_id": "MDQ6VXNlcjkwODA4MDUy",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/90808052?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/BenjaSchindler",
+                    "html_url": "https://github.com/BenjaSchindler",
+                    "followers_url": "https://api.github.com/users/BenjaSchindler/followers",
+                    "following_url": "https://api.github.com/users/BenjaSchindler/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/BenjaSchindler/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/BenjaSchindler/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/BenjaSchindler/subscriptions",
+                    "organizations_url": "https://api.github.com/users/BenjaSchindler/orgs",
+                    "repos_url": "https://api.github.com/users/BenjaSchindler/repos",
+                    "events_url": "https://api.github.com/users/BenjaSchindler/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/BenjaSchindler/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "labels": [
+                    {
+                        "id": 13442044085,
+                        "node_id": "LA_kwDOWQMImM8AAAADITVQtQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/bug",
+                        "name": "bug",
+                        "color": "d73a4a",
+                        "default": true,
+                        "description": "Something isn't working",
+                        "archived_at": null,
+                        "archived_by": null
+                    },
+                    {
+                        "id": 13588484553,
+                        "node_id": "LA_kwDOWQMImM8AAAADKe_RyQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/area/compiler",
+                        "name": "area/compiler",
+                        "color": "1d76db",
+                        "default": false,
+                        "description": "Compiler, checker, LLVM/native codegen, lint",
+                        "archived_at": null,
+                        "archived_by": null
+                    }
+                ],
+                "state": "closed",
+                "locked": false,
+                "assignees": [],
+                "milestone": null,
+                "comments": 0,
+                "created_at": "2026-12-27T21:59:42Z",
+                "updated_at": "2026-12-28T17:32:16Z",
+                "closed_at": "2026-12-28T17:32:16Z",
+                "assignee": null,
+                "issue_field_values": [],
+                "type": null,
+                "active_lock_reason": null,
+                "sub_issues_summary": {
+                    "total": 0,
+                    "completed": 0,
+                    "percent_completed": 0
+                },
+                "issue_dependencies_summary": {
+                    "blocked_by": 0,
+                    "total_blocked_by": 0,
+                    "blocking": 0,
+                    "total_blocking": 0
+                },
+                "body": "> [!NOTE]\n> \ud83e\udd16 Written and checked by an AI agent, Claude Code (claude-opus-5-5).\n\n### Version\n`blood 0.0.25`, Linux x86_64. Commands: `blood check`, `blood test --engine vm`. The message sources are unchanged on `dev`.\n\n### Problem\nRust and Scala bind a whole pattern with `@` (`x @ 1..=9`, `.Some(n @ 1..=9)`), Python uses `as`, and C# guards an arm with `when`. Blood has none of these; a guard does the job: `x if x >= 1 && x <= 9`. Each habit gets a bare parse error.\n\nThe compiler already has a good answer for the range part: \"Blood has no range patterns (`a..b`, `a..=b`): use an if guard: x if x >= a && x <= b\". But when the range comes with `@`, the parser stops at `@` first, so the user never sees it.\n\n### Reproduction\n`package.blood`\n```blood\nPackage { name: \"repro\", version: \"0.1.0\", entry: \"repro.main\" }\n```\n`repro.blood`\n```blood\nnamespace repro\n\npub fn main() -> u8 { 0 }\n\npub fn bucket(n: u64) -> str {\n    match n {\n        0 => \"none\",\n        x @ 1..=9 => \"few\",\n        _ => \"many\",\n    }\n}\n\ntest \"t_bucket\" {\n    assert bucket(0) == \"none\"\n    assert bucket(5) == \"few\"\n    assert bucket(10) == \"many\"\n}\n```\n\n| Line 8 | `blood check` |\n|---|---|\n| `x @ 1..=9 => \"few\",` | `` syntax_error: expected `=>`, found `@` `` at 8:11 |\n| `1..=9 => \"few\",` (with `x @` removed by hand) | `` syntax_error: Blood has no range patterns (`a..b`, `a..=b`): use an if guard: x if x >= a && x <= b `` at 8:10 |\n| `x when x >= 1 => \"few\",` (C#, Kotlin) | `` syntax_error: expected `=>`, found `when` `` at 8:11 |\n| `x if x >= 1 && x <= 9 => \"few\",` | `ok: check`, VM test passes |\n\nIn a `match` on `Option<u64>`:\n\n| Arm | `blood check` |\n|---|---|\n| `.Some(n @ 1..=9) => n,` | `syntax_error: expected pattern separator or )` at 7:17 |\n| `.Some(_) as v => 1,` (Python `case ... as v`) | `` syntax_error: expected `=>`, found `as` `` at 7:18 |\n\n### Expected\n- `name @ pattern`: \"Blood has no `@` bindings: bind a name and test with a guard, `x if x >= 1 && x <= 9 => ..`\". When the pattern after `@` is a range, give the existing range answer directly.\n- `pattern as name`: the same answer.\n- `pattern when cond`: \"a guard is written with `if`: `x if x > 5 => ..`\".\n",
+                "reactions": {
+                    "url": "https://api.github.com/repos/anomalyco/blood/issues/9556/reactions",
+                    "total_count": 0,
+                    "+1": 0,
+                    "-1": 0,
+                    "laugh": 0,
+                    "hooray": 0,
+                    "confused": 0,
+                    "heart": 0,
+                    "rocket": 0,
+                    "eyes": 0
+                },
+                "timeline_url": "https://api.github.com/repos/anomalyco/blood/issues/9556/timeline",
+                "performed_via_github_app": null,
+                "state_reason": "completed",
+                "pinned_comment": null
+            }
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:18Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197472962",
+        "type": "IssuesEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "action": "closed",
+            "issue": {
+                "url": "https://api.github.com/repos/anomalyco/blood/issues/9939",
+                "repository_url": "https://api.github.com/repos/anomalyco/blood",
+                "labels_url": "https://api.github.com/repos/anomalyco/blood/issues/9939/labels{/name}",
+                "comments_url": "https://api.github.com/repos/anomalyco/blood/issues/9939/comments",
+                "events_url": "https://api.github.com/repos/anomalyco/blood/issues/9939/events",
+                "html_url": "https://github.com/anomalyco/blood/issues/9939",
+                "id": 7319909158,
+                "node_id": "I_kwDOWQMImM8AAAABtEzzJg",
+                "number": 9939,
+                "title": "[compiler] A `let` with a type and no value (C's `int grid[3][3];`) gets \"expected `=`, found `<next line's first word>`\" on the next line, or \"look for an unclosed `(`, `[` or `{`\" when the next line is a `let`",
+                "user": {
+                    "login": "BenjaSchindler",
+                    "id": 90808052,
+                    "node_id": "MDQ6VXNlcjkwODA4MDUy",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/90808052?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/BenjaSchindler",
+                    "html_url": "https://github.com/BenjaSchindler",
+                    "followers_url": "https://api.github.com/users/BenjaSchindler/followers",
+                    "following_url": "https://api.github.com/users/BenjaSchindler/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/BenjaSchindler/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/BenjaSchindler/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/BenjaSchindler/subscriptions",
+                    "organizations_url": "https://api.github.com/users/BenjaSchindler/orgs",
+                    "repos_url": "https://api.github.com/users/BenjaSchindler/repos",
+                    "events_url": "https://api.github.com/users/BenjaSchindler/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/BenjaSchindler/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "labels": [
+                    {
+                        "id": 13442044085,
+                        "node_id": "LA_kwDOWQMImM8AAAADITVQtQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/bug",
+                        "name": "bug",
+                        "color": "d73a4a",
+                        "default": true,
+                        "description": "Something isn't working",
+                        "archived_at": null,
+                        "archived_by": null
+                    },
+                    {
+                        "id": 13588484553,
+                        "node_id": "LA_kwDOWQMImM8AAAADKe_RyQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/area/compiler",
+                        "name": "area/compiler",
+                        "color": "1d76db",
+                        "default": false,
+                        "description": "Compiler, checker, LLVM/native codegen, lint",
+                        "archived_at": null,
+                        "archived_by": null
+                    }
+                ],
+                "state": "closed",
+                "locked": false,
+                "assignees": [],
+                "milestone": null,
+                "comments": 0,
+                "created_at": "2026-12-28T00:09:25Z",
+                "updated_at": "2026-12-28T17:32:16Z",
+                "closed_at": "2026-12-28T17:32:15Z",
+                "assignee": null,
+                "issue_field_values": [],
+                "type": null,
+                "active_lock_reason": null,
+                "sub_issues_summary": {
+                    "total": 0,
+                    "completed": 0,
+                    "percent_completed": 0
+                },
+                "issue_dependencies_summary": {
+                    "blocked_by": 0,
+                    "total_blocked_by": 0,
+                    "blocking": 0,
+                    "total_blocking": 0
+                },
+                "body": "> [!NOTE]\n> \ud83e\udd16 Written and checked by an AI agent, Claude Code (claude-opus-5-5).\n\n**Version**\n`blood 0.0.25 (store vintage #e480e909)`, Linux x86_64. Commands: `blood check --all-errors`, `blood test --engine vm`, run in the package folder.\n\n**Problem**\nC, Java and Rust programmers declare first and assign later: `int grid[3][3];`, `int total;`, `let total: u64;`. In Blood a `let` needs a value. When it has none, the error:\n- is reported on the next line, not on the `let`, and quotes that line's first word: \"expected `=`, found `grid`\";\n- has no hint saying that a `let` needs a value or how to give one (`= [[0; 3]; 3]`, `= 0`);\n- when the next line starts with `let`, says \"`let` cannot start here, so something above it is unfinished: look for an unclosed `(`, `[` or `{`\". There is no unclosed bracket, so this sends the reader looking for something that isn't there.\n\n**Reproduction A**\n\n`package.blood`\n```blood\nPackage { name: \"repro\", version: \"0.1.0\" }\n```\n\n`repro.blood`\n```blood\nnamespace repro\n\npub fn count() -> u64 {\n    let grid: [[u8; 3]; 3]\n    grid[1][1] = 1\n    let total: u64\n    total = 0\n    for row in grid { for c in row { total += c.to_u64() } }\n    total\n}\n\ntest \"one cell set\" {\n    assert count() == 1\n}\n```\n\n| Step | Change | `blood check --all-errors` |\n|---|---|---|\n| 1 | as above | ``[load] rejected syntax_error: expected `=`, found `grid` `` at 5:5 (the line after the `let`) |\n| 2 | line 4 ends with `;` (`let grid: [[u8; 3]; 3];`) | ``syntax_error: expected `=`, found `;` `` at 4:27 |\n| 3 | line 4 is `let grid: [[u8; 3]; 3] = [[0; 3]; 3]` | ``syntax_error: expected `=`, found `total` `` at 7:5 (the line after `let total: u64`) |\n| 4 | also line 6 is `let total: u64 = 0` and line 7 (`total = 0`) is deleted | `ok: check`; `blood test --engine vm`: `passed=1` |\n\n**Reproduction B (next line is a `let`)**\n\n`repro.blood` (same `package.blood`)\n```blood\nnamespace repro\n\npub fn count() -> u64 {\n    let total: u64\n    let grid: [[u8; 3]; 3] = [[0; 3]; 3]\n    grid[1][1] = 1\n    total = 0\n    for row in grid { for c in row { total += c.to_u64() } }\n    total\n}\n```\n\n`blood check`:\n```\n[load] rejected syntax_error: `let` cannot start here, so something above it is unfinished: look for an unclosed `(`, `[` or `{` (repro.blood) at repro.blood:5:5\n```\nWriting `let total: u64 = 0` on line 4 (and deleting line 7) fixes it.\n\n**Expected**\nWhen a `let` pattern with a `: Type` ends at a newline or `;` with no `=`, report it at the `let` (4:5 here) with a hint such as \"a `let` needs a value: write `let grid: [[u8; 3]; 3] = [[0; 3]; 3]` or `let total: u64 = 0`\". It should not blame the next line or an unclosed bracket.\n",
+                "reactions": {
+                    "url": "https://api.github.com/repos/anomalyco/blood/issues/9939/reactions",
+                    "total_count": 0,
+                    "+1": 0,
+                    "-1": 0,
+                    "laugh": 0,
+                    "hooray": 0,
+                    "confused": 0,
+                    "heart": 0,
+                    "rocket": 0,
+                    "eyes": 0
+                },
+                "timeline_url": "https://api.github.com/repos/anomalyco/blood/issues/9939/timeline",
+                "performed_via_github_app": null,
+                "state_reason": "completed",
+                "pinned_comment": null
+            }
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:16Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197472710",
+        "type": "IssuesEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "action": "closed",
+            "issue": {
+                "url": "https://api.github.com/repos/anomalyco/blood/issues/10390",
+                "repository_url": "https://api.github.com/repos/anomalyco/blood",
+                "labels_url": "https://api.github.com/repos/anomalyco/blood/issues/10390/labels{/name}",
+                "comments_url": "https://api.github.com/repos/anomalyco/blood/issues/10390/comments",
+                "events_url": "https://api.github.com/repos/anomalyco/blood/issues/10390/events",
+                "html_url": "https://github.com/anomalyco/blood/issues/10390",
+                "id": 7322056582,
+                "node_id": "I_kwDOWQMImM8AAAABtG23hg",
+                "number": 10390,
+                "title": "[compiler] `fails { std.sync.SendError<u64> }` is a bare `syntax_error: expected comma, newline or }` at the `<`; nothing says a failure row can't name a generic type",
+                "user": {
+                    "login": "BenjaSchindler",
+                    "id": 90808052,
+                    "node_id": "MDQ6VXNlcjkwODA4MDUy",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/90808052?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/BenjaSchindler",
+                    "html_url": "https://github.com/BenjaSchindler",
+                    "followers_url": "https://api.github.com/users/BenjaSchindler/followers",
+                    "following_url": "https://api.github.com/users/BenjaSchindler/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/BenjaSchindler/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/BenjaSchindler/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/BenjaSchindler/subscriptions",
+                    "organizations_url": "https://api.github.com/users/BenjaSchindler/orgs",
+                    "repos_url": "https://api.github.com/users/BenjaSchindler/repos",
+                    "events_url": "https://api.github.com/users/BenjaSchindler/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/BenjaSchindler/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "labels": [
+                    {
+                        "id": 13442044085,
+                        "node_id": "LA_kwDOWQMImM8AAAADITVQtQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/bug",
+                        "name": "bug",
+                        "color": "d73a4a",
+                        "default": true,
+                        "description": "Something isn't working",
+                        "archived_at": null,
+                        "archived_by": null
+                    },
+                    {
+                        "id": 13588484553,
+                        "node_id": "LA_kwDOWQMImM8AAAADKe_RyQ",
+                        "url": "https://api.github.com/repos/anomalyco/blood/labels/area/compiler",
+                        "name": "area/compiler",
+                        "color": "1d76db",
+                        "default": false,
+                        "description": "Compiler, checker, LLVM/native codegen, lint",
+                        "archived_at": null,
+                        "archived_by": null
+                    }
+                ],
+                "state": "closed",
+                "locked": false,
+                "assignees": [],
+                "milestone": null,
+                "comments": 1,
+                "created_at": "2026-12-28T02:38:26Z",
+                "updated_at": "2026-12-28T17:32:15Z",
+                "closed_at": "2026-12-28T17:32:15Z",
+                "assignee": null,
+                "issue_field_values": [],
+                "type": null,
+                "active_lock_reason": null,
+                "sub_issues_summary": {
+                    "total": 0,
+                    "completed": 0,
+                    "percent_completed": 0
+                },
+                "issue_dependencies_summary": {
+                    "blocked_by": 0,
+                    "total_blocked_by": 0,
+                    "blocking": 0,
+                    "total_blocking": 0
+                },
+                "body": "> [!NOTE]\n> \ud83e\udd16 Written and checked by an AI agent, Claude Code (claude-opus-5-5).\n\n**Version**\n`blood 0.0.25 (store vintage #e480e909)`, Linux x86_64.\n\n**Summary**\nA producer that wants to pass a failed `Channel.send` up to its caller gets three different answers, and the one in the middle is a bare parse error:\n\n1. `ch.send(i)?` in a function with no `fails` row: `unsupported generics: generic error types cannot be raised or caught ...`. This is clear.\n2. Naming the error in the row, `fails { std.sync.SendError<u64> }`: `syntax_error: expected comma, newline or }`, pointing at the `<`. Nothing says that a failure row can't hold a generic type. It reads as if the row's syntax were wrong.\n3. Without type arguments, `fails { std.sync.SendError }`, the signature is accepted, and the `?` gets the step 1 error again.\n\nThe same parse error comes up for a user's own generic error enum (`fails { Lost<u64> }`).\n\n**Reproduction**\n\n`package.blood`:\n\n```blood\nPackage { name: \"repro\", version: \"0.1.0\", entry: \"repro.main\" }\n```\n\nStep 1, `repro.blood`:\n\n```blood\nnamespace repro\n\nfn produce(ch: std.sync.Channel<u64>) {\n    for i in 0u64..3u64 {\n        ch.send(i)?\n    }\n}\n```\n\n`blood check`:\n\n```text\n[check] unsupported generics: generic error types cannot be raised or caught in `try`/`catch` yet; for a `Result`, `match` on it directly or return `Result` with the same error type (repro.produce) at repro.blood:5:9 (expr 4)\n --> repro.blood:5:9\n  |\n5 |         ch.send(i)?\nerror: 1 definition(s) refused\n```\n\nStep 2, the same file with the error named in a `fails` row:\n\n```blood\nnamespace repro\n\nfn produce(ch: std.sync.Channel<u64>) fails { std.sync.SendError<u64> } {\n    for i in 0u64..3u64 {\n        ch.send(i)?\n    }\n}\n```\n\n`blood check`:\n\n```text\n[load] rejected syntax_error: expected comma, newline or } (repro.blood) at repro.blood:3:65\n --> repro.blood:3:65\n  |\n3 | fn produce(ch: std.sync.Channel<u64>) fails { std.sync.SendError<u64> } {\n```\n\nStep 3, the row without type arguments, `fails { std.sync.SendError }` (the rest as in step 2): the signature passes, and `blood check` reports the step 1 `unsupported generics` error at 5:9 again.\n\nSame parse error with a local generic error type:\n\n```blood\nnamespace repro\n\n@derive(Copy, Show) enum Lost<T> { Dropped { item: T } }\n\nfn keep(n: u64) -> u64 fails { Lost<u64> } {\n    if n > 3 { fail Lost.Dropped { item: n } }\n    n\n}\n```\n\n```text\n[load] rejected syntax_error: expected comma, newline or } (repro.blood) at repro.blood:5:36\n --> repro.blood:5:36\n  |\n5 | fn keep(n: u64) -> u64 fails { Lost<u64> } {\n```\n\n**Expected**\nAt the `<` in a `fails` (or `needs`) row, a message that says what step 1 says: generic error types can't be raised or caught, so they can't appear in a failure row. It could also give the forms that work (below). The parser already knows it is in a failure row. In `compiler/syntax/parse/signature.blood`, `parse_signature_row` reads each entry with `parse_type_path` only, so the `<` falls through to the generic separator message.\n\nA smaller point: step 3's row `fails { std.sync.SendError }` names a type that can never be raised, and the signature check accepts it. The error only shows up at the first `?`.\n\n**What works**\nTurn the send result into a non-generic error:\n\n```blood\nnamespace repro\n\nfn produce(ch: std.sync.Channel<u64>) fails { std.sync.ChannelClosed } {\n    for i in 0u64..3u64 {\n        match ch.send(i) {\n            .Ok(()) => (),\n            .Err(_) => fail std.sync.ChannelClosed {},\n        }\n    }\n}\n\npub fn main() needs { std.sys.Stdio } {\n    let ch = std.sync.Channel.new<u64>(8)\n    let r = try { produce(ch)?; \"sent\" } catch { std.sync.ChannelClosed { .. } => \"closed\" }\n    let n = ch.len()\n    std.sync.Channel.release(move ch)\n    std.sys.Stdio.eprintln(\"$r len=$n\")\n}\n```\n\n`blood check` passes, and `blood run` prints `sent len=3`. Returning `Result<(), std.sync.SendError<u64>>` and using `ch.send(i)?` in that function also passes `blood check`.\n",
+                "reactions": {
+                    "url": "https://api.github.com/repos/anomalyco/blood/issues/10390/reactions",
+                    "total_count": 0,
+                    "+1": 0,
+                    "-1": 0,
+                    "laugh": 0,
+                    "hooray": 0,
+                    "confused": 0,
+                    "heart": 0,
+                    "rocket": 0,
+                    "eyes": 0
+                },
+                "timeline_url": "https://api.github.com/repos/anomalyco/blood/issues/10390/timeline",
+                "performed_via_github_app": null,
+                "state_reason": "completed",
+                "pinned_comment": null
+            }
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:32:15Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595668496",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1511861985,
+            "name": "anomalyco/bloodshot",
+            "url": "https://api.github.com/repos/anomalyco/bloodshot"
+        },
+        "payload": {
+            "repository_id": 1511861985,
+            "push_id": 56997033097,
+            "ref": "refs/heads/dev",
+            "head": "c644fc151189671e76e9b940b0cac99abae6c6e4",
+            "before": "fb563265ee242d63c7b01a1dc0ed4de45cfd831a"
+        },
+        "public": true,
+        "created_at": "2026-12-27T18:36:15Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595634256",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1511861985,
+            "name": "anomalyco/bloodshot",
+            "url": "https://api.github.com/repos/anomalyco/bloodshot"
+        },
+        "payload": {
+            "repository_id": 1511861985,
+            "push_id": 57164853052,
+            "ref": "refs/heads/dev",
+            "head": "d1b291920a8f21dcf156eaa514363495f82176f5",
+            "before": "845c3b83596fc14f7f6196fdcdddb7dfc06d60df"
+        },
+        "public": true,
+        "created_at": "2026-12-28T15:32:51Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197277278",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6534017212,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXUwvA",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Reviewed `80c2ae93` (+137/-15: prod +43/-15, test +94/-0; 0 `pub` API changes, 0 new asserting `priv fn`s). Path-targeted `blood lint` now bakes constants in the requested files while keeping unrelated failing constants out of scope, and CI passed (`stage1-build` and `ratchet-diff (lint)` 23 -> 23 on `v0.0.25`, `compiler-tests` 1,490 + 1 + 18, `ci-merge-gate` green; `seed-load-check` skipped by scope).\n\nTwo small items to fix before merging:\n\n1. **Drop the `!wave.selection` guard and redundant `access_only_roots` branch (`compiler/query/wave.blood:6495-6499`).** `wave_bakes_consts_for_scope` writes `access_only_roots(bake_scope) || (!wave.selection && check_and_access_roots(bake_scope))`, which couples const-bake semantics to `IndexKind`: `.Roots([Check, Access])` bakes under `.BranchGreen` and skips under `.Selection`, while `.Selection` still bakes `.Roots([Access])`. `can_selection_cutoff` (`compiler/query/wave/selection_cutoff.blood:67`) already rejects `wave.bake_consts`, and no production `.Selection` caller passes mixed `.Check` + `.Access` roots.\n   - **Fix:** replace that disjunction with `check_and_access_roots(bake_scope)` as the single `IndexKind`-independent `.Roots` bake predicate, and change the non-baking seed root in `compiler/query/wave/selection_cutoff_tests.blood:227` from `.Check` to `.Contract`.\n\n2. **Align `ancestor_roots_subset` with `check_and_access_roots` (`compiler/query/wave/engine.blood:879`).** Line 879 still checks `access_only_roots(request.scope) != access_only_roots(kept_scope)` (added in #8185 to preserve const-bake parity across `.AddedRoots` reuse). On `.BranchGreen`, reusing a seal from `.Roots([Check(A), Access(A)])` (`bake_consts = true`) for `.Roots([Check(A), Access(A), Contract(b)])` (`bake_consts = false`) keeps `mixed = false` and retains a bake-only dependency `Check(M)` in the seal, so a later body-only type error in `M` fails warm while passing cold (and `[Check(a)] -> [Check(a), Access(b)]` also crosses a `false -> true` flip).\n   - **Fix:** replace `access_only_roots` with `check_and_access_roots` at `compiler/query/wave/engine.blood:879` (updating the comment at line 841), change `q_phase` in `compiler/query/cache/facts_tests.blood:1450` from `.Check` to `.Contract`, and add a case asserting `[Check, Access] -> [Check, Access, Contract]` declines reuse.\n\nOptional non-blocking notes while updating:\n- Please run `compiler/drive/lint/scoped_wired_tests.blood` once locally (CI did not select it, and it covers the two-phase `inspect_more` lint path at `prepare_readonly.blood:1191,1232`).\n- Update the `inspect_more` doc comment to list the two new `false` cases, and note `compiler/query/session/observe.blood:565-573` declines all new `.Access` member roots under `bake_library_skip` (safe since callers reopen; narrowing to `p.specialization is .None && (is_library(mut cs.reader.cache, id) ?? true)` would match the comment).\n- Note `compiler/drive/profile/query_prove.blood:375-402` is the one non-lint caller that now also bakes reachable constants on mixed `.Check` + `.Access` scopes when a candidate has `has_services && !wires_entry` (matches `check`).\n- In `compiler/drive/lint/scope_tests.blood:67-78`, asserting `code == 1` or a `BAD` diagnostic substring avoids masking an unrelated exit code 2.\n",
+                "commit_id": "80c2ae9333d28b8d2037b369f99ec90797ffa109",
+                "state": "changes_requested",
+                "html_url": "https://github.com/anomalyco/blood/pull/10807#pullrequestreview-6534017212",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10807",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10807#pullrequestreview-6534017212"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10807"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:30:24Z",
+                "updated_at": "2026-12-28T17:30:24Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10807",
+                "id": 6102442231,
+                "number": 10807,
+                "head": {
+                    "ref": "fix/lint-bare-try-and-scoped-consts-8525",
+                    "sha": "80c2ae9333d28b8d2037b369f99ec90797ffa109",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "50f0753c028f73671518ea74fa63834f333a7b3a",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:30:25Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595553992",
+        "type": "DeleteEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "ref": "refactor/http-h1-outbound-reactor-dedup",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/refactor/http-h1-outbound-reactor-dedup",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-27T11:29:46Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25197113213",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6533998616,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXToGA",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Clean test-only deduplication in `pkg/sql/query_patch_migrate_tests.blood` (+85/-246, net -161 lines, 2,601 to 2,440) at 1fffa85b with zero production or `pub` API changes, zero `from {}`, and zero `std.bytes.Bytes`. Reusing `assert_migrate_splits` for the 9 split cases and adding `assert_migrate_usage` and `push_applied_rows` preserves all 25 tests, SQL literals, dialects, `provide` scopes, error and rollback checks, and `Dialect`-only call counts. Only 18 unasserted non-blank `Migration.name` values collapse to `\"bad\"` and `\"r\"` (where `sql.migrate` only checks non-blankness and no replaced site inspects the inserted name). Both `assert_only_dialect_calls` and `assert_migrate_usage` declare `needs { std.test.Asserts }`, and all callers satisfy it.\n\nCI passed all 9 active checks (16 skipped), including `apps-check` (26/26 reaching package tests on Linux, 154 workspace members checked), `everyday-bench` (19/19), Linux `clean-room` (115 packages checked), Windows MSVC `clean-room` (`toml,csv,ui` only; does not run `pkg/sql` tests), and `ci-merge-gate`. Note that `seed-load-check` was skipped by scope and `blood lint` does not run on `pkg/sql` in PR CI; static inspection against `v0.0.25` syntax and current lint rules found no issues.\n",
+                "commit_id": "1fffa85bbb07c8aa5bc53ed8bfd9dccc4c13ff25",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10805#pullrequestreview-6533998616",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10805",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10805#pullrequestreview-6533998616"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10805"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:28:54Z",
+                "updated_at": "2026-12-28T17:28:54Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10805",
+                "id": 6102403753,
+                "number": 10805,
+                "head": {
+                    "ref": "refactor/sql-dedup-qpm-migrate-helpers",
+                    "sha": "1fffa85bbb07c8aa5bc53ed8bfd9dccc4c13ff25",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "0b6e712e0973ee79a6021fbd2d93557c3ae37dff",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:28:56Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25196947564",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6533981316,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXSkhA",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Clean test-only simplification in `pkg/proto/packed_tests.blood` (+78/-189, net -111 lines, 1,522 to 1,411) at c8b41603 with zero production or `pub` API changes, zero `from {}`, and zero `std.bytes.Bytes`. Removing the four `packed_vec_eq_*` helpers and `packed_decode_err` (zero remaining callers; its `double` and `sint64` arms were already uncalled) and replacing manual `try`/`catch` blocks with `try`, `let assert .Err`, and slice `==` preserves all 18 tests and their exact literals, error offsets, faults, rollback checks, and tuned-kernel reference headers. Moving `Reader.new` and `packed_next` onto `?` in the malformed-payload test is strictly tighter so setup errors cannot match the expected decode error, and both edited asserting `priv fn`s (`assert_all_decoders_match_error` and `assert_decode_matches_ref`) declare `needs { std.test.Asserts }`.\n\nCI passed all 8 active checks (17 skipped), including `apps-check` (18/18 affected tests in `pkg/proto/packed_tests.blood`, 154 workspace members checked), Linux `clean-room` (115 packages checked), Windows MSVC `clean-room` (`toml,csv,ui` only; does not run `pkg/proto` tests), and `ci-merge-gate`. Note that `seed-load-check` was skipped by scope and `blood lint` does not run on `pkg/proto` in PR CI; static inspection against `v0.0.25` syntax and current lint rules found no issues.\n",
+                "commit_id": "c8b416033523eb4bc9fa5811b1bb99c28587a486",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10802#pullrequestreview-6533981316",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10802",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10802#pullrequestreview-6533981316"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10802"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:27:24Z",
+                "updated_at": "2026-12-28T17:27:24Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10802",
+                "id": 6102324921,
+                "number": 10802,
+                "head": {
+                    "ref": "refactor/proto-dedup-packed-tests",
+                    "sha": "c8b416033523eb4bc9fa5811b1bb99c28587a486",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "0b6e712e0973ee79a6021fbd2d93557c3ae37dff",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:27:26Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595391850",
+        "type": "DeleteEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "ref": "simon/tui-hangul-filler-width",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/simon/tui-hangul-filler-width",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-27T11:27:40Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595227958",
+        "type": "DeleteEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1304469751,
+            "name": "anomalyco/hex",
+            "url": "https://api.github.com/repos/anomalyco/hex"
+        },
+        "payload": {
+            "ref": "fix/blood-linux-clipboard-mime-space",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/fix/blood-linux-clipboard-mime-space",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-28T02:46:22Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595226036",
+        "type": "PushEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1304469751,
+            "name": "anomalyco/hex",
+            "url": "https://api.github.com/repos/anomalyco/hex"
+        },
+        "payload": {
+            "repository_id": 1304469751,
+            "push_id": 57057510293,
+            "ref": "refs/heads/blood",
+            "head": "bdcb45dda1930d1bf712a512502327b8b29f5845",
+            "before": "85446c01f8b33f9c905b91c17801c2fef03d7094"
+        },
+        "public": true,
+        "created_at": "2026-12-28T02:46:21Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595147562",
+        "type": "DeleteEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "ref": "fix/bgrep-batch-2508-2759",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/fix/bgrep-batch-2508-2759",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-27T05:50:24Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595127511",
+        "type": "CreateEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "ref": "fix/bawk2-pinv-special-sub",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/fix/bawk2-pinv-special-sub",
+            "master_branch": "dev",
+            "description": "A stupidly fast language for building anything.",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-27T13:30:22Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595056651",
+        "type": "CreateEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1511861985,
+            "name": "anomalyco/bloodshot",
+            "url": "https://api.github.com/repos/anomalyco/bloodshot"
+        },
+        "payload": {
+            "ref": "fix/ocean-coast-border-sdf-486",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/fix/ocean-coast-border-sdf-486",
+            "master_branch": "dev",
+            "description": "A code-first film studio written in Blood",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-28T15:29:17Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "31595025591",
+        "type": "DeleteEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1304469751,
+            "name": "anomalyco/hex",
+            "url": "https://api.github.com/repos/anomalyco/hex"
+        },
+        "payload": {
+            "ref": "fix/blood-import-custom-transforms",
+            "ref_type": "branch",
+            "full_ref": "refs/heads/fix/blood-import-custom-transforms",
+            "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-28T13:57:25Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    },
+    {
+        "id": "25196300134",
+        "type": "PullRequestReviewEvent",
+        "actor": {
+            "id": 7587245,
+            "login": "kitlangton",
+            "display_login": "kitlangton",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/kitlangton",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7587245?"
+        },
+        "repo": {
+            "id": 1493371032,
+            "name": "anomalyco/blood",
+            "url": "https://api.github.com/repos/anomalyco/blood"
+        },
+        "payload": {
+            "review": {
+                "id": 6533914629,
+                "node_id": "PRR_kwDOWQMImM8AAAABhXOgBQ",
+                "user": {
+                    "login": "kitlangton",
+                    "id": 7587245,
+                    "node_id": "MDQ6VXNlcjc1ODcyNDU=",
+                    "avatar_url": "https://avatars.githubusercontent.com/u/7587245?v=4",
+                    "gravatar_id": "",
+                    "url": "https://api.github.com/users/kitlangton",
+                    "html_url": "https://github.com/kitlangton",
+                    "followers_url": "https://api.github.com/users/kitlangton/followers",
+                    "following_url": "https://api.github.com/users/kitlangton/following{/other_user}",
+                    "gists_url": "https://api.github.com/users/kitlangton/gists{/gist_id}",
+                    "starred_url": "https://api.github.com/users/kitlangton/starred{/owner}{/repo}",
+                    "subscriptions_url": "https://api.github.com/users/kitlangton/subscriptions",
+                    "organizations_url": "https://api.github.com/users/kitlangton/orgs",
+                    "repos_url": "https://api.github.com/users/kitlangton/repos",
+                    "events_url": "https://api.github.com/users/kitlangton/events{/privacy}",
+                    "received_events_url": "https://api.github.com/users/kitlangton/received_events",
+                    "type": "User",
+                    "user_view_type": "public",
+                    "site_admin": false
+                },
+                "body": "Clean, well-scoped parser diagnostic improvements across `compiler/syntax` (+108/-9 prod net +99, +131/-0 test) at a85e8174 with zero new `blood.Code` variants, zero `pub` API changes, zero `from {}`, zero `std.bytes.Bytes`, and zero new or edited asserting `priv fn`s. The namespace-header, generic `needs`/`fails` row, uninitialized typed `let`, `@`/`as` pattern-alias, and `when` guard diagnostics sit in their owning parse functions, reuse `is_item_start`, and share `parse_arm_guard` with quoted `match`, leaving all valid syntax (including multiline `namespace`, multiline `=`, split `>=`, EOF `UnclosedDelimiter`, and newline-separated contextual `as`/`when` and `r#when`) intact.\n\nCI passed with `ci-merge-gate` green (13 reported `SUCCESS`, 5 skipped including `seed-load-check`; note `scope` job `161882255825` shows a stale `in_progress` rollup status, while the job record itself completed `success` at `2026-12-28T16:48:17Z` with all 7 steps green and parent run `52340485712` `completed`/`success`). `stage1-build` compiled the 5 prod files on the pinned `v0.0.25` seed, `ratchet-diff (lint)` ran on `v0.0.25` across all 8 files (0 -> 0, 0 added), `compiler-tests` passed (1,489 focused, 1 service-wiring, 211 PR-touched across 13 files), and both `k2-stage2` builds passed; static inspection confirmed no post-`v0.0.25` syntax in the test hunks and no conflicting assertions in unselected sibling parser suites.\n\nOptional non-blocking follow-ups: `refuse_pat_alias` (`pat.blood:91-102`) could require a following same-line identifier after `as` (matching `reject_as_cast`) so malformed missing-comma inputs like `S { a as: 1 }` keep a separator error; add a bare-name `let x as v = ...` test for `let_path_pattern` (`control.blood:755`); optionally mention matching or returning `Result` in the generic `fails`-row message (matching `generics_rule_text`); and note `layer_state` (`item.blood:1007`) and bare `..9` patterns without `@` remain separate follow-ups.\n",
+                "commit_id": "a85e81744bb6899ec09da6e64daa0395890d93d6",
+                "state": "approved",
+                "html_url": "https://github.com/anomalyco/blood/pull/10808#pullrequestreview-6533914629",
+                "pull_request_url": "https://api.github.com/repos/anomalyco/blood/pulls/10808",
+                "_links": {
+                    "html": {
+                        "href": "https://github.com/anomalyco/blood/pull/10808#pullrequestreview-6533914629"
+                    },
+                    "pull_request": {
+                        "href": "https://api.github.com/repos/anomalyco/blood/pulls/10808"
+                    }
+                },
+                "submitted_at": "2026-12-28T17:21:43Z",
+                "updated_at": "2026-12-28T17:21:43Z"
+            },
+            "pull_request": {
+                "url": "https://api.github.com/repos/anomalyco/blood/pulls/10808",
+                "id": 6102452850,
+                "number": 10808,
+                "head": {
+                    "ref": "fix/syntax-ns-fails-let-pat-diags-9594",
+                    "sha": "a85e81744bb6899ec09da6e64daa0395890d93d6",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                },
+                "base": {
+                    "ref": "dev",
+                    "sha": "50f0753c028f73671518ea74fa63834f333a7b3a",
+                    "repo": {
+                        "id": 1493371032,
+                        "url": "https://api.github.com/repos/anomalyco/blood",
+                        "name": "blood"
+                    }
+                }
+            },
+            "action": "created"
+        },
+        "public": true,
+        "created_at": "2026-12-28T17:21:44Z",
+        "org": {
+            "id": 66570915,
+            "login": "anomalyco",
+            "gravatar_id": "",
+            "url": "https://api.github.com/orgs/anomalyco",
+            "avatar_url": "https://avatars.githubusercontent.com/u/66570915?"
+        }
+    }
+]
