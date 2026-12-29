@@ -10,14 +10,19 @@
 git clone https://github.com/Ullasgs/github_activity_cli  
 cd github_activity_cli  
 pip install requirements.txt 
+alias github-activity="python main.py"
 ```
 
 ## Usage
 
->Run main.py  
->Enter github-activity username in the terminal
+Enter the command with a username of your choice in the terminal
+
+```bash
+github-activity <username>
+```
 
 Sample output:
+
 ```bash
 github-activity bennobuilder
 

@@ -1,21 +1,19 @@
 import requests
 import json
-
+import sys
 
 username = ""
-ans = inp = []
+ans = []
+inp = sys.argv[1:]
 
 #Take username and send request to url
 
-while True:
-    inp = input().split()
-    if len(inp)!=2 or inp[0] != "github-activity":
-        print("Wrong inputs passed, try again with the format:\n github-activity <username>")
-        continue
-    else :
-        break
+if len(inp)!=1:
+    print(inp)
+    print("Wrong inputs passed, try again with the format:\n github-activity <username>")
+    exit()
 
-username = inp[1]
+username = inp[0]
 final_response = []
 response = requests.get(f"https://api.github.com/users/{username}/events")
 if response.status_code == 404:
@@ -24,7 +22,6 @@ if response.status_code == 404:
 elif response.status_code != 200:
     print("Error fetching user details")
 data = response.json()
-
 
 
 #store results (only latest)
